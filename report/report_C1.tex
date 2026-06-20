@@ -1,0 +1,54 @@
+% =================================================================
+\subsection{C.1 --- Parametric Cycle Analysis of Ideal Turbofan}
+% =================================================================
+This section presents the analytical evaluation of the ideal turbofan engine for Team~2 at cruise conditions ($h = \SI{11}{km}$, $M_0 = 0.83$). All calculations follow the explicit substitution method.
+
+\subsubsection*{Atmospheric and Flight Parameters}
+Ambient conditions and flight velocity:
+\begin{align}
+    a_0 &= \sqrt{\gamma_c R T_0} = \sqrt{1.4 \cdot 287.05 \cdot 216.65} = \SI{295.07}{m/s} \\
+    V_0 &= M_0 \, a_0 = 0.83 \cdot 295.07 = \SI{244.91}{m/s}
+\end{align}
+
+\subsubsection*{Dimensionless Cycle Parameters}
+Ram recovery total temperature and pressure ratios:
+\begin{align}
+    \tau_r &= 1 + \frac{\gamma_c - 1}{2} M_0^2 = 1 + \frac{1.4 - 1}{2} \cdot 0.83^2 = 1.1378 \\
+    \pi_r &= \tau_r^{\frac{\gamma_c}{\gamma_c - 1}} = 1.1378^{\frac{1.4}{1.4 - 1}} = 1.5711
+\end{align}
+
+Ideal temperature ratios for the fan and compressor:
+\begin{align}
+    \tau_f &= \pi_f^{\frac{\gamma_c - 1}{\gamma_c}} = 1.7^{\frac{1.4 - 1}{1.4}} = 1.1637 \\
+    \tau_c &= \pi_c^{\frac{\gamma_c - 1}{\gamma_c}} = 38.0^{\frac{1.4 - 1}{1.4}} = 2.8273
+\end{align}
+
+Total temperature ratio across the engine structure:
+\begin{equation}
+    \tau_\lambda = \frac{c_{pt} T_{t4}}{c_{pc} T_0} = \frac{1235.0 \cdot 1500.0}{1004.5 \cdot 216.65} = 8.5124
+\end{equation}
+
+\subsubsection*{Component Performance and Energy Balance}
+Ideal fuel-air ratio:
+\begin{equation}
+    f = \frac{c_{pc} T_0 (\tau_\lambda - \tau_r \tau_c)}{h_{PR}} = \frac{1004.5 \cdot 216.65 \cdot (8.5124 - 1.1378 \cdot 2.8273)}{42800000.0} = 0.02693
+\end{equation}
+
+Turbine temperature ratio (power balance):
+\begin{equation}
+    \tau_t = 1 - \frac{\tau_r}{\tau_\lambda} \left[ (\tau_c - 1) + 8.0 \cdot (\tau_f - 1) \right] = 1 - \frac{1.1378}{8.5124} \left[ (2.8273 - 1) + 8.0 \cdot (1.1637 - 1) \right] = 0.5807
+\end{equation}
+
+\subsubsection*{Exhaust Characteristics and Performance Metrics}
+Exit velocities of the bypass stream ($V_{19}$) and core stream ($V_9$):
+\begin{align}
+    V_{19} &= \sqrt{2 c_{pc} T_0 (\tau_r \tau_f - 1)} = \sqrt{2 \cdot 1004.5 \cdot 216.65 \cdot (1.1378 \cdot 1.1637 - 1)} = \SI{375.55}{m/s} \\
+    V_9 &= \sqrt{2 c_{pt} T_{t4} \left( \tau_t - \frac{1}{(\pi_r \pi_c)^\frac{\gamma_t - 1}{\gamma_t}} \right)} = \sqrt{2 \cdot 1235.0 \cdot 1500.0 \cdot \left( 0.5807 - \frac{1}{(1.5711 \cdot 38.0)^\frac{1.33 - 1}{1.33}} \right)} = \SI{899.10}{m/s}
+\end{align}
+
+Specific thrust and TSFC:
+\begin{align}
+    \frac{F}{\dot{m}_0} &= \frac{1}{1 + 8.0} \left[ (1 + f)V_9 - V_0 + 8.0(V_{19} - V_0) \right] \nonumber \\
+    &= \frac{1}{1 + 8.0} \left[ (1 + 0.02693) \cdot 899.10 - 244.91 + 8.0(375.55 - 244.91) \right] = \SI{191.51}{N\cdot s/kg} \\
+    \text{TSFC} &= \frac{f}{(1 + 8.0) (F/\dot{m}_0)} = \frac{0.02693}{(1 + 8.0) \cdot 191.51} = \SI{15622.49}{mg/(N\cdot s)}
+\end{align}

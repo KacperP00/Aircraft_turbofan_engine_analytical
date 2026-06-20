@@ -1,0 +1,55 @@
+\section{PART D -- Parametric Cycle Analysis with Losses}
+
+% =================================================================
+\subsection{D.1 --- Hand-Calculated Performance with Losses}
+% =================================================================
+This section evaluates the real turbofan cycle performance taking into account the aerodynamic and thermodynamic losses defined by Technology Level~4. All calculations are performed analytically following the explicit substitution method.
+
+\subsubsection*{Component Efficiencies and Pressure Ratios}
+For Technology Level~4, the following parameters are applied:
+\begin{itemize}
+    \item Polytropic efficiencies: $e_c = 0.90$, $e_f = 0.89$, $e_t = 0.89$.
+    \item Pressure ratios: $\pi_{d,\max} = 0.995$, $\pi_b = 0.95$, $\pi_n = 0.995$, $\pi_{fn} = 0.995$.
+    \item Component efficiencies: $\eta_b = 0.999$, $\eta_m = 0.995$.
+\end{itemize}
+
+\subsubsection*{Compressor and Fan Real Temperature Ratios}
+Accounting for polytropic efficiencies, the temperature ratios are:
+\begin{align}
+    \tau_c &= \pi_c^{\frac{\gamma_c - 1}{\gamma_c e_c}} = 38.0^{\frac{1.4 - 1}{1.4 \cdot 0.90}} = 3.1734 \\
+    \tau_f &= \pi_f^{\frac{\gamma_c - 1}{\gamma_c e_f}} = 1.7^{\frac{1.4 - 1}{1.4 \cdot 0.89}} = 1.1857
+\end{align}
+
+\subsubsection*{Real Fuel-Air Ratio and Turbine Power Balance}
+The actual fuel-air ratio required, considering burner efficiency ($\eta_b$), is:
+\begin{equation}
+    f = \frac{\tau_\lambda - \tau_r \tau_c}{\frac{\eta_b h_{PR}}{c_{pc} T_0} - \tau_\lambda} = \frac{8.5124 - 1.1378 \cdot 3.1734}{\frac{0.999 \cdot 42800000.0}{1004.5 \cdot 216.65} - 8.5124} = 0.02608
+\end{equation}
+
+Applying the real mechanical power balance, the turbine temperature and pressure ratios are:
+\begin{align}
+    \tau_t &= 1 - \frac{1}{\eta_m (1 + f)} \frac{\tau_r}{\tau_\lambda} \left[ (\tau_c - 1) + 8.0 (\tau_f - 1) \right] \nonumber \\
+            &= 1 - \frac{1}{0.995 (1 + 0.02608)} \frac{1.1378}{8.5124} \left[ (3.1734 - 1) + 8.0 (1.1857 - 1) \right] = 0.5210 \\
+    \pi_t  &= \tau_t^{\frac{\gamma_t}{(\gamma_t - 1) e_t}} = 0.5210^{\frac{1.33}{(1.33 - 1) \cdot 0.89}} = 0.0522
+\end{align}
+
+\subsubsection*{Exhaust Nozzles and Performance}
+Total pressure ratio across the core engine ($\pi_{t9}$) and exit velocity ($V_9$):
+\begin{align}
+    \pi_{t9} &= \pi_r \pi_d \pi_c \pi_b \pi_t \pi_n = 1.5711 \cdot 0.995 \cdot 38.0 \cdot 0.95 \cdot 0.0522 \cdot 0.995 = 2.9303 \\
+    V_9 &= \sqrt{2 c_{pt} T_{t4} \tau_t \left( 1 - \left(\frac{1}{\pi_{t9}}\right)^{\frac{\gamma_t - 1}{\gamma_t}} \right)} \nonumber \\
+        &= \sqrt{2 \cdot 1235.0 \cdot 1500.0 \cdot 0.5210 \left( 1 - \left(\frac{1}{2.9303}\right)^{\frac{1.33 - 1}{1.33}} \right)} = \SI{672.25}{m/s}
+\end{align}
+
+Total pressure ratio across the fan duct ($\pi_{t19}$) and exit velocity ($V_{19}$):
+\begin{align}
+    \pi_{t19} &= \pi_r \pi_d \pi_f \pi_{fn} = 1.5711 \cdot 0.995 \cdot 1.7 \cdot 0.995 = 2.6442 \\
+    V_{19} &= \sqrt{2 c_{pc} T_0 \tau_r \tau_f \left( 1 - \left(\frac{1}{\pi_{t19}}\right)^{\frac{\gamma_c - 1}{\gamma_c}} \right)} \nonumber \\
+             &= \sqrt{2 \cdot 1004.5 \cdot 216.65 \cdot 1.1378 \cdot 1.1857 \left( 1 - \left(\frac{1}{2.6442}\right)^{\frac{1.4 - 1}{1.4}} \right)} = \SI{377.40}{m/s}
+\end{align}
+
+Specific thrust and TSFC for the real cycle:
+\begin{align}
+    \frac{F}{\dot{m}_0} &= \frac{1}{1 + 8.0} \left[ (1 + 0.02608) \cdot 672.25 - 244.91 + 8.0(377.40 - 244.91) \right] = \SI{167.21}{N\cdot s/kg} \\
+    \text{TSFC} &= \frac{0.02608}{(1 + 8.0) \cdot 167.21} = \SI{17329.86}{mg/(N\cdot s)}
+\end{align}

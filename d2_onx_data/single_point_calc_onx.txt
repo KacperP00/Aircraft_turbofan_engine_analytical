@@ -1,0 +1,29 @@
+    On-Design Calcs (ONX V5.00)              Date: 23/05/2026 17:54:22
+    File: C:\Program Files (x86)\AEDsys\onx.onx
+             Turbofan Engine with Two Exhausts & Conv. Nozzles
+                 using Constant Specific Heat (CSH) Model
+    **********************      Input Data      **********************
+False           (kg/m^3)                       Efficiency
+          Cp c      = 1.0040 kJ/kg-K       Burner       =  0.999
+          Cp t      = 1.2350 kJ/kg-K     Mech Hi Pr   =  0.995
+          Gamma c   = 1.4000               Mech Lo Pr   =  0.995
+          Gamma t   = 1.3000               Fan/LP Comp  =0.890/0.900 (ef/ecL)
+          Tt4 max   = 1500.0 K             HP Comp      =  0.900 (ecH)
+          h - fuel  =  42800 kJ/kg         HP Turbine   =  0.890 (etH)
+          CTO Low   = 0.0000               LP Turbine   =  0.890 (etL)
+          CTO High  = 0.0000               Pwr Mech Eff L =  0.995
+          Cooling Air #1 =  0.000 %        Pwr Mech Eff H =  0.995
+          Cooling Air #2 =  0.000 %        Bleed Air      =  0.000 %
+    *************************    RESULTS    *************************
+          Tau r     =  1.138               a0 (m/sec)   =  336.0
+          Pi r      =  1.571               V0 (m/sec)   =  278.9
+          Pi d      =  0.995               Mass Flow    =   45.4 kg/sec
+          TauL      =  6.566               Area Zero    =  0.148 m^2
+          PTO Low   =   0.00 KW            Area Zero*   =  0.144 m^2
+          PTO High  =   0.00 KW
+          Tau f     = 1.1857               Pt19/P0      =  2.658
+          Eta f     = 0.8815               Tt19/T0      = 1.3491
+          Pt19/P19  = 1.8929               P0/P19       = 0.7159
+          M19       = 1.0000               V19/V0       = 1.2775
+     *** LP Compressor Pressure Ratio reset to   1.70
+   -0001.00  V9^2 is negative. This case is meaningless.

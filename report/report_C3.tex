@@ -1,0 +1,44 @@
+% =================================================================
+\subsection{C.3 --- Minimum Specific Thrust at Cruise}
+% =================================================================
+This section details the calculation of the minimum uninstalled specific thrust required at cruise ($M_0 = 0.83$, $h = \SI{11}{km}$).
+
+\subsubsection*{Task C.3.1: Required Thrust}
+Based on the aerodynamic analysis (Part~B), the aircraft weight at the start of cruise is $W_{\rm cruise} = \SI{1577940.0}{N}$ and the corresponding drag is $D_{\rm cruise} = \SI{78850.0}{N}$.
+The total required aircraft thrust, including the specific excess power requirement ($P_s = \SI{1.5}{m/s}$) and flight velocity $V_0 = \SI{244.91}{m/s}$, is calculated using Eq.~(1.28):
+\begin{equation}
+    T_{\rm req,\,ac} = D_{\rm cruise} + W_{\rm cruise} \frac{P_s}{V_0} = 78850.0 + 1577940.0 \cdot \frac{1.5}{244.91} = \SI{88514.5}{N}
+\end{equation}
+
+For a twin-engine aircraft, the required installed thrust per engine is $T_{\rm req,\,eng} = T_{\rm req,\,ac}/2 = \SI{44257.3}{N}$.
+Assuming installation losses $\Phi_{\rm inlet} + \Phi_{\rm noz} = 0.02$, the required uninstalled thrust per engine is:
+\begin{equation}
+    T_{\rm uninstalled} = \frac{T_{\rm req,\,eng}}{1 - 0.02} = \SI{45160.5}{N}
+\end{equation}
+
+\subsubsection*{Tasks C.3.2 -- C.3.4: Maximum Mass Flow and Specific Thrust}
+The dimensionless temperature and pressure ratios at cruise are $\theta_0 = 0.8555$ and $\delta_0 = 0.3509$.
+The maximum mass flow parameter per unit area is:
+\begin{equation}
+    \frac{\dot{m}_{\max}}{A_{\rm inlet}} = 231.8 \frac{\delta_0}{\sqrt{\theta_0}} = 87.95~\frac{\mathrm{kg}}{\mathrm{s} \cdot \mathrm{m}^2}
+\end{equation}
+
+Table~\ref{tab:c3_diameters} summarizes the maximum mass flow and required minimum uninstalled specific thrust for varying inlet diameters.
+
+\begin{table}[H]
+\centering
+\caption{Required minimum specific thrust for various inlet diameters.}
+\label{tab:c3_diameters}
+\begin{tabular}{c c c c}
+\toprule
+\textbf{$D_{\rm inlet}$ [m]} & \textbf{$A_{\rm inlet}$ [m$^2$]} & \textbf{$\dot{m}_{\max}$ [kg/s]} & \textbf{Min.~Specific Thrust [N/(kg/s)]} \\
+\midrule
+    2.20 & 3.8013 & 334.32 & 135.08 \\\\
+    2.50 & 4.9087 & 431.71 & 104.61 \\\\
+    2.75 & 5.9396 & 522.37 & 86.45 \\\\
+    3.00 & 7.0686 & 621.67 & 72.64 \\\\
+    3.25 & 8.2958 & 729.59 & 61.90 \\\\
+    3.50 & 9.6211 & 846.16 & 53.37 \\\\
+\bottomrule
+\end{tabular}
+\end{table}
